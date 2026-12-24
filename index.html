@@ -8,7 +8,7 @@
 <title>Moja Manga</title>
 <meta name="claude:search" content="A personal manga reader home screen in Polish, dark with violet accents. It shows swipeable favourites, a continue reading card and a bottom menu; cover pictures can be picked from the device.">
 <style>
-:root{--bg:#000;--card:#1b1922;--acc:#7c5cff;--mut:#9a98a3;color-scheme:dark}
+:root{--bg:#000;--card:#1a1a1c;--acc:#f32455;--mut:#9a98a3;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif}
 body{max-width:430px;margin:0 auto;padding-bottom:110px}
@@ -42,7 +42,7 @@ nav{position:fixed;left:0;right:0;margin:auto;width:calc(100% - 32px);max-width:
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--mut)}
 nav button.on{color:#fff}
 svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.top svg{width:28px;height:28px}
+.top svg{width:28px;height:28px;stroke-width:2.6}
 
 :root{--page:#e9e8ee}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#2b2a31}}
@@ -68,6 +68,13 @@ nav{position:absolute;bottom:26px;width:361px}
 .top{top:calc(env(safe-area-inset-top,0px) + 4px)}.pick{top:calc(env(safe-area-inset-top,0px) + 56px)}
 nav{width:calc(100% - 32px);bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 8px))}
 }
+
+@media (max-width:500px){html,body{background:#000}}
+@media (max-width:500px) and (display-mode:standalone){html,body{height:100vh}#phone{height:100vh}}
+nav{background:rgba(32,32,36,.95);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
+h1{padding:0 66px}
+.meta .bm{fill:currentColor}
+nav svg{width:27px;height:27px;fill:currentColor;stroke:none}
 </style>
 </head>
 <body>
@@ -76,7 +83,7 @@ nav{width:calc(100% - 32px);bottom:max(12px,calc(env(safe-area-inset-bottom,0px)
 <div id="scroll">
 <div class="hero">
   <div class="slides" id="slides"></div>
-  <button class="top" style="left:8px" aria-label="Biblioteka"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11"/><path d="M8 8v8M11.5 8v8M14.5 8.5l2.5 7.5"/></svg></button>
+  <button class="top" style="left:8px" aria-label="Biblioteka"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.800" style="stroke-width:2"/><path d="M7 7.500v9M10.200 7.500v9M13.200 9v7.500" style="stroke-width:2.400;stroke-linecap:butt"/><path d="M15.200 7.800l3 8.400" style="stroke-width:2.200;stroke-linecap:butt"/></svg></button>
   <button class="top" style="right:8px" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L21 21"/></svg></button>
   <label class="pick">Zmień obrazek<input type="file" accept="image/*" id="file" hidden></label>
   <div class="dots" id="dots"></div>
@@ -91,10 +98,10 @@ nav{width:calc(100% - 32px);bottom:max(12px,calc(env(safe-area-inset-bottom,0px)
 <div id="page" hidden><button id="back">← Wróć</button><h2 id="ph"></h2><p id="pm"></p></div>
 <div id="toast"></div>
 <nav>
-  <button class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM12 20v-4"/></svg>Główna</button>
-  <button><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></svg>Dla Ciebie</button>
-  <button><svg viewBox="0 0 24 24"><path d="M3 5c4-1 7 0 9 2 2-2 5-3 9-2v13c-4-1-7 0-9 2-2-2-5-3-9-2zM12 7v13"/></svg>Biblioteka</button>
-  <button><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Ustawienia</button>
+  <button class="on"><svg viewBox="0 0 24 24"><path d="M12 2l9 7.500V19q0 3-3 3H6q-3 0-3-3V9.500z"/><path d="M12 15v4" style="stroke:#202024;stroke-width:2;fill:none"/></svg>Główna</button>
+  <button><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.500" style="fill:none;stroke:currentColor;stroke-width:3.5"/><path d="M15 15l5.500 5.500" style="stroke:currentColor;stroke-width:3.5"/></svg>Dla Ciebie</button>
+  <button><svg viewBox="0 0 24 24"><path d="M2 4q5-2 9 1v16q-4-3-9-1zM22 4q-5-2-9 1v16q4-3 9-1z"/><path d="M5 8.500h3M5 12.500h3" style="stroke:#202024;stroke-width:2;fill:none"/></svg>Biblioteka</button>
+  <button><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="5"/><path d="M3 19q1-6 9-6t9 6q0 3-3 3H6q-3 0-3-3z"/></svg>Ustawienia</button>
 </nav>
 </div>
 <script>
