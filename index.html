@@ -21,9 +21,9 @@ svg{display:block;fill:currentColor}
 .slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background-size:cover;background-position:top center;text-align:center}
 .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.55) 70%,#000)}
 .info{position:absolute;z-index:1;left:0;right:0;top:222px}
-.stats{display:flex;justify-content:center;align-items:center;gap:4px;font-size:13px;font-weight:600;height:18px}
-.stats svg+span{margin-right:8px}
-h1{height:81px;margin-top:8px;display:flex;align-items:center;justify-content:center;padding:0 56px;font-size:28px;line-height:33px;font-weight:700}
+.stats{display:flex;justify-content:center;align-items:center;gap:4px;font-size:12.5px;font-weight:600;height:18px}
+.stats span:first-of-type{margin-right:8px}.stats svg:last-of-type{margin-right:1px}
+h1{position:relative;top:-7px;white-space:nowrap;height:81px;margin-top:8px;display:flex;align-items:center;justify-content:center;font-size:28.5px;line-height:33px;font-weight:700}
 .btns{display:flex;justify-content:center;gap:10px;margin-top:0}
 .btn{width:112px;height:36px;border-radius:18px;font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
 .read{background:#f22455}
@@ -47,7 +47,7 @@ nav button.on{color:#fff}
 <header class="hero">
   <div class="track" id="track"></div>
   <button class="top" style="left:16px" aria-label="Biblioteka">
-    <svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.500 8h2.6v10H7.500zM11 10h3.200v8H11zM15.2 8.400l2.2-.6 2.600 9.600-2.2.6z"/></svg>
+    <svg width="24.5" height="24.5" viewBox="105 674 616 616"><circle cx="413" cy="982" r="281" fill="none" stroke="currentColor" stroke-width="53"/><rect x="246" y="862" width="61" height="266" rx="12"/><path fill-rule="evenodd" d="M338 911h66q12 0 12 12v193q0 12-12 12h-66q-12 0-12-12V923q0-12 12-12zM349 942v17h45v-17zM349 1078v17h45v-17z"/><rect x="434" y="826" width="66" height="302" rx="12"/><path d="M497 884Q496 874 506 872L533 867Q543 866 546 876L593 1105Q595 1115 585 1118L558 1126Q548 1128 545 1118L500 900Z"/></svg>
   </button>
   <button class="top" style="right:16px" aria-label="Szukaj">
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" style="fill:none" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M16 16l6 6"/></svg>
@@ -58,12 +58,12 @@ nav button.on{color:#fff}
 <h2>Kontynuuj czytanie</h2>
 <article class="card">
   <div class="cover" id="cover"></div>
-  <div class="a" style="left:106px;top:32px;font-size:15px;line-height:20px;font-weight:600">Bad Thinking Diary</div>
+  <div class="a" style="left:106px;top:32px;font-size:15.45px;line-height:20px;font-weight:600">Bad Thinking Diary</div>
   <div class="a" style="left:106px;top:55px;font-size:12px;line-height:16px;color:#ddd">#1 - Chapter 1</div>
   <div class="a" style="left:106px;top:77px;width:197px;height:4px;border-radius:2px;background:#555"><div style="width:4px;height:4px;border-radius:2px;background:#f22455"></div></div>
-  <div class="a" style="left:106px;top:86px;font-size:11px;line-height:14px;color:#999">Jeszcze 60 rozdz. · 2 tyg. temu</div>
+  <div class="a" style="left:106px;top:86px;font-size:10.9px;line-height:14px;color:#999">Jeszcze 60 rozdz. · 2 tyg. temu</div>
   <button class="a" style="left:283px;top:104px;width:24px;height:20px;color:#999" aria-label="Więcej">
-    <svg width="24" height="20" viewBox="0 0 24 20"><circle cx="6" cy="10" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="18" cy="10" r="2"/></svg>
+    <svg width="24" height="20" viewBox="0 0 24 20"><circle cx="7.3" cy="10" r="1.5"/><circle cx="12" cy="10" r="1.5"/><circle cx="16.7" cy="10" r="1.5"/></svg>
   </button>
 </article>
 
@@ -85,23 +85,23 @@ nav button.on{color:#fff}
 <script>
 // Tu wpisz nazwy swoich obrazków, np. img:"baner1.jpg"
 const mangi = [
-  {tytul:"Kaoru Hana wa Rin to Saku", ocena:"9.5", zapisy:"113.7K", img:"", kolor:"#5a5266"},
+  {tytul:"Kaoru Hana wa Rin<br>to Saku", ocena:"9.5", zapisy:"113.7K", img:"", kolor:"#5a5266"},
   {tytul:"Przykładowa manga 2", ocena:"9.1", zapisy:"80.2K", img:"", kolor:"#2d5a70"},
   {tytul:"Przykładowa manga 3", ocena:"8.8", zapisy:"54.9K", img:"", kolor:"#70402d"},
   {tytul:"Przykładowa manga 4", ocena:"8.6", zapisy:"31.4K", img:"", kolor:"#3f6442"}
 ];
 const okladkaCzytania = "";
 
-const zakladka = '<svg width="11" height="14" viewBox="0 0 11 14"><path d="M1 0h9a1 1 0 011 1v13l-5.500-3.500L0 14V1a1 1 0 011-1z"/></svg>';
+const zakladka = '<svg width="7" height="10" viewBox="0 0 11 14" preserveAspectRatio="none"><path d="M1 0h9a1 1 0 011 1v13l-5.500-3.500L0 14V1a1 1 0 011-1z"/></svg>';
 const track = document.getElementById("track"), dots = document.getElementById("dots");
 track.innerHTML = mangi.map(m => `
   <section class="slide" style="background-color:${m.kolor};${m.img ? `background-image:url('${m.img}')` : ""}">
     <div class="info">
       <div class="stats">
-        <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 1l3.200 7.300 7.800.7-5.900 5.200 1.800 7.800L12 17.900 5.100 22l1.800-7.800L1 9l7.800-.7z"/></svg><span>${m.ocena}</span>
+        <svg width="11.5" height="11.5" viewBox="0 0 24 24"><path d="M12 1l3.200 7.300 7.800.7-5.900 5.200 1.800 7.800L12 17.900 5.100 22l1.800-7.800L1 9l7.800-.7z"/></svg><span>${m.ocena}</span>
         ${zakladka}<span>${m.zapisy}</span>
       </div>
-      <h1>${m.tytul}</h1>
+      <h1><span>${m.tytul}</span></h1>
       <div class="btns">
         <button class="btn read">Czytaj →</button>
         <button class="btn save"><svg width="11" height="14" viewBox="0 0 11 14" style="fill:none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M1 1h9v12l-4.500-3L1 13z"/></svg>Zapisz</button>
