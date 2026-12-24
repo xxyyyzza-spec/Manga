@@ -2,135 +2,118 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Moja Manga</title>
-<meta name="claude:search" content="A personal manga reader home screen in Polish, dark with violet accents. It shows swipeable favourites, a continue reading card and a bottom menu; cover pictures can be picked from the device.">
+<meta name="apple-mobile-web-app-title" content="Manga">
+<title>Manga</title>
 <style>
-:root{--bg:#000;--card:#1a1a1c;--acc:#f32455;--mut:#9a98a3;color-scheme:dark}
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",system-ui,sans-serif}
-body{max-width:430px;margin:0 auto;padding-bottom:110px}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+html,body{background:#000;color:#fff;min-height:100vh;overflow-x:hidden;-webkit-text-size-adjust:100%;font-family:-apple-system,BlinkMacSystemFont,sans-serif}
+body{padding-bottom:110px}
 button{font:inherit;color:inherit;border:0;background:none}
-.hero{position:relative;height:420px}
-.slides{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.slides::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;scroll-snap-align:start;position:relative;background:linear-gradient(160deg,#4b4268,#1d1a2b) center/cover}
-.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.65) 70%,#000)}
-.info{position:absolute;z-index:1;left:0;right:0;bottom:55px;text-align:center}
-.meta{font-size:13px;font-weight:500;margin-bottom:12px}.meta span{margin:0 6px}
-h1{font-size:27px;line-height:33px;font-weight:700;height:66px;display:flex;align-items:center;justify-content:center;padding:0 60px;margin-bottom:14px}
-.btns{display:flex;justify-content:center;gap:10px}
-.btns button{width:112px;height:36px;border-radius:18px;font-size:14px;font-weight:600;background:rgba(255,255,255,.18)}
-.btns .read{background:var(--acc)}
-.top{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 4px);width:44px;height:44px;display:grid;place-items:center;filter:drop-shadow(0 1px 3px #000)}
-.pick{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 56px);right:14px;font-size:12px;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:12px}
-.dots{position:absolute;z-index:1;bottom:24px;width:100%;display:flex;gap:4px;justify-content:center}
-.dots i{width:10px;height:3px;border-radius:2px;background:#555;transition:width .2s}.dots i.on{width:18px;background:var(--acc)}
-h2{font-size:16px;font-weight:600;margin:12px 20px 16px}
-.card{margin:0 20px;height:132px;background:var(--card);border-radius:16px;padding:8px;display:flex;gap:10px;position:relative}
-.cover{width:88px;height:116px;border-radius:12px;background:#3a3452 center/cover;font-size:12px;color:#ddd;flex:none}
-.txt{flex:1;padding-top:21px;min-width:0}
-.txt b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.txt p{font-size:12px;margin:4px 0 8px}
-.bar{height:4px;border-radius:2px;background:#555;margin-right:6px}.bar i{display:block;width:1.64%;min-width:4px;height:100%;border-radius:2px;background:var(--acc)}
-.txt small{display:block;font-size:11px;color:var(--mut);margin-top:7px}
-.more{position:absolute;right:16px;bottom:10px;color:var(--mut);letter-spacing:1px;font-weight:800}
-nav{position:fixed;left:0;right:0;margin:auto;width:calc(100% - 32px);max-width:398px;bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 8px));height:62px;border-radius:31px;background:rgba(34,30,48,.92);-webkit-backdrop-filter:blur(20px);display:flex;z-index:5}
-.bm{width:14px;height:14px;vertical-align:-2px}
-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;color:var(--mut)}
+svg{display:block;fill:currentColor}
+.a{position:absolute;white-space:nowrap}
+
+.hero{position:relative;height:417px}
+.track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background-size:cover;background-position:top center;text-align:center}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,rgba(0,0,0,.55) 70%,#000)}
+.info{position:absolute;z-index:1;left:0;right:0;top:222px}
+.stats{display:flex;justify-content:center;align-items:center;gap:4px;font-size:13px;font-weight:600;height:18px}
+.stats svg+span{margin-right:8px}
+h1{height:81px;margin-top:8px;display:flex;align-items:center;justify-content:center;padding:0 56px;font-size:28px;line-height:33px;font-weight:700}
+.btns{display:flex;justify-content:center;gap:10px;margin-top:0}
+.btn{width:112px;height:36px;border-radius:18px;font-size:14.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.read{background:#f22455}
+.save{background:rgba(255,255,255,.18)}
+.dots{position:absolute;z-index:2;top:392px;left:162px;display:flex}
+.dots i{width:10px;height:3px;border-radius:2px;background:#555;margin-right:7px;transition:width .2s}
+.dots i.on{width:18px;background:#f22455;margin-right:3px}
+.top{position:absolute;z-index:3;top:61px;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
+
+h2{position:absolute;left:20px;top:429px;font-size:16.5px;line-height:22px;font-weight:700}
+.card{position:absolute;left:20px;top:469px;width:317px;height:132px;border-radius:16px;background:#1a1a1a}
+.cover{position:absolute;left:8px;top:8px;width:88px;height:116px;border-radius:10px;background:linear-gradient(160deg,#e83a6b,#8d1238) center/cover}
+
+nav{position:fixed;z-index:5;bottom:32px;left:50%;transform:translateX(-50%);width:218px;height:62px;border-radius:31px;background:#151515}
+nav button{position:absolute;top:12px;width:72px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#999;font-size:11px;font-weight:500}
 nav button.on{color:#fff}
-svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.top svg{width:28px;height:28px;stroke-width:2.6}
-
-:root{--page:#e9e8ee}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#2b2a31}}
-:root[data-theme="dark"]{--page:#2b2a31}
-html,body{height:100%;overflow:hidden;background:var(--page)}
-body{max-width:none;padding:0}
-#phone{position:fixed;left:50%;top:50%;width:393px;height:852px;background:#000;border-radius:55px;overflow:hidden;box-shadow:0 0 0 9px #111,0 0 0 11px #666;transform:translate(-50%,-50%) scale(var(--s,1))}
-#scroll{height:100%;overflow-y:auto;padding-bottom:110px}
-.top{top:53px}.pick{top:105px}
-nav{position:absolute;bottom:26px;width:361px}
-#bar{position:absolute;z-index:6;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;padding:19px 36px;font-size:16px;font-weight:600;pointer-events:none}
-#bar i{position:absolute;left:134px;top:11px;width:125px;height:37px;border-radius:20px;background:#000}
-#page{position:absolute;inset:0;z-index:4;background:#000;padding:70px 20px;text-align:center}
-#page[hidden]{display:none}
-#page button{color:var(--acc);font-weight:600;padding:12px}
-#page h2{margin-top:220px}
-#toast{position:absolute;z-index:7;bottom:105px;left:50%;transform:translateX(-50%);background:#fff;color:#000;border-radius:20px;padding:9px 16px;font-size:13px;white-space:nowrap}
-#toast:empty{display:none}
-
-@media (max-width:500px){
-#phone{left:0;top:0;width:100%;height:100%;transform:none;border-radius:0;box-shadow:none}
-#bar{display:none}
-.top{top:calc(env(safe-area-inset-top,0px) + 4px)}.pick{top:calc(env(safe-area-inset-top,0px) + 56px)}
-nav{width:calc(100% - 32px);bottom:max(12px,calc(env(safe-area-inset-bottom,0px) - 8px))}
-}
-
-@media (max-width:500px){html,body{background:#000}}
-@media (max-width:500px) and (display-mode:standalone){html,body{height:100vh}#phone{height:100vh}}
-nav{background:rgba(32,32,36,.95);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px)}
-h1{padding:0 66px}
-.meta .bm{fill:currentColor}
-nav svg{width:27px;height:27px;fill:currentColor;stroke:none}
 </style>
 </head>
 <body>
-<div id="phone">
-<div id="bar"><span>9:41</span><i></i><span>5G</span></div>
-<div id="scroll">
-<div class="hero">
-  <div class="slides" id="slides"></div>
-  <button class="top" style="left:8px" aria-label="Biblioteka"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.800" style="stroke-width:2"/><path d="M7 7.500v9M10.200 7.500v9M13.200 9v7.500" style="stroke-width:2.400;stroke-linecap:butt"/><path d="M15.200 7.800l3 8.400" style="stroke-width:2.200;stroke-linecap:butt"/></svg></button>
-  <button class="top" style="right:8px" aria-label="Szukaj"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15.5 15.5L21 21"/></svg></button>
-  <label class="pick">Zmień obrazek<input type="file" accept="image/*" id="file" hidden></label>
+
+<header class="hero">
+  <div class="track" id="track"></div>
+  <button class="top" style="left:16px" aria-label="Biblioteka">
+    <svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="11.4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.500 8h2.6v10H7.500zM11 10h3.200v8H11zM15.2 8.400l2.2-.6 2.600 9.600-2.2.6z"/></svg>
+  </button>
+  <button class="top" style="right:16px" aria-label="Szukaj">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" style="fill:none" stroke-linecap="round"><circle cx="10" cy="10" r="8"/><path d="M16 16l6 6"/></svg>
+  </button>
   <div class="dots" id="dots"></div>
-</div>
+</header>
+
 <h2>Kontynuuj czytanie</h2>
-<div class="card">
-  <label class="cover" id="cover" style="display:grid;place-items:center">Okładka<input type="file" accept="image/*" id="file2" hidden></label>
-  <div class="txt"><b>Bad Thinking Diary</b><p>#1 - Chapter 1</p><div class="bar"><i></i></div><small>Jeszcze 60 rozdz. · 2 tyg. temu</small></div>
-  <button class="more" aria-label="Więcej">•••</button>
-</div>
-</div>
-<div id="page" hidden><button id="back">← Wróć</button><h2 id="ph"></h2><p id="pm"></p></div>
-<div id="toast"></div>
+<article class="card">
+  <div class="cover" id="cover"></div>
+  <div class="a" style="left:106px;top:32px;font-size:15px;line-height:20px;font-weight:600">Bad Thinking Diary</div>
+  <div class="a" style="left:106px;top:55px;font-size:12px;line-height:16px;color:#ddd">#1 - Chapter 1</div>
+  <div class="a" style="left:106px;top:77px;width:197px;height:4px;border-radius:2px;background:#555"><div style="width:4px;height:4px;border-radius:2px;background:#f22455"></div></div>
+  <div class="a" style="left:106px;top:86px;font-size:11px;line-height:14px;color:#999">Jeszcze 60 rozdz. · 2 tyg. temu</div>
+  <button class="a" style="left:283px;top:104px;width:24px;height:20px;color:#999" aria-label="Więcej">
+    <svg width="24" height="20" viewBox="0 0 24 20"><circle cx="6" cy="10" r="2"/><circle cx="12" cy="10" r="2"/><circle cx="18" cy="10" r="2"/></svg>
+  </button>
+</article>
+
 <nav>
-  <button class="on"><svg viewBox="0 0 24 24"><path d="M12 2l9 7.500V19q0 3-3 3H6q-3 0-3-3V9.500z"/><path d="M12 15v4" style="stroke:#202024;stroke-width:2;fill:none"/></svg>Główna</button>
-  <button><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.500" style="fill:none;stroke:currentColor;stroke-width:3.5"/><path d="M15 15l5.500 5.500" style="stroke:currentColor;stroke-width:3.5"/></svg>Dla Ciebie</button>
-  <button><svg viewBox="0 0 24 24"><path d="M2 4q5-2 9 1v16q-4-3-9-1zM22 4q-5-2-9 1v16q4-3 9-1z"/><path d="M5 8.500h3M5 12.500h3" style="stroke:#202024;stroke-width:2;fill:none"/></svg>Biblioteka</button>
-  <button><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="5"/><path d="M3 19q1-6 9-6t9 6q0 3-3 3H6q-3 0-3-3z"/></svg>Ustawienia</button>
+  <button class="on" style="left:0">
+    <svg width="24" height="23" viewBox="0 0 24 23"><path fill-rule="evenodd" d="M10 1.2a3 3 0 014 0l7 6.1a3 3 0 011 2.3V19a3 3 0 01-3 3H5a3 3 0 01-3-3V9.600a3 3 0 011-2.3zM11 14v5h2v-5z"/></svg>
+    <span>Główna</span>
+  </button>
+  <button style="left:72px">
+    <svg width="24" height="22" viewBox="0 0 24 22"><path fill-rule="evenodd" d="M2 1.500Q7 .5 11.300 4v17Q7 18 2 19Q1 19 1 18V2.500Q1 1.500 2 1.500zM3.500 6v2h5V6zm0 4.500v2h5v-2zM12.700 4Q17 .5 22 1.500q1 0 1 1V18q0 1-1 1-5-1-9.300 2z"/></svg>
+    <span>Biblioteka</span>
+  </button>
+  <button style="left:146px">
+    <svg width="22" height="23" viewBox="0 0 22 23"><circle cx="11" cy="6" r="5.500"/><path d="M1 19c0-4 4.500-6 10-6s10 2 10 6c0 2-2 3-4 3H5c-2 0-4-1-4-3z"/></svg>
+    <span>Ustawienia</span>
+  </button>
 </nav>
-</div>
-<script>
-const mangi=[['Kaoru Hana wa Rin to Saku','9.5','113.7K'],['Ulubiona manga 2','9.0','50K'],['Ulubiona manga 3','8.5','20K'],['Ulubiona manga 4','8.0','10K']];
-const $=id=>document.getElementById(id);
-$('slides').innerHTML=mangi.map(m=>`<div class="slide"><div class="info"><div class="meta"><span>★ ${m[1]}</span><span><svg class="bm" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg> ${m[2]}</span></div><h1>${m[0]}</h1><div class="btns"><button class="read">Czytaj →</button><button><svg class="bm" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg> Zapisz</button></div></div></div>`).join('');
-$('dots').innerHTML=mangi.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
-let cur=0;
-$('slides').onscroll=e=>{cur=Math.round(e.target.scrollLeft/e.target.clientWidth);[...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===cur))};
-const slide=i=>$('slides').children[i];
-function show(el,url){el.style.backgroundImage=`url(${url})`;if(el.id==='cover')el.firstChild.textContent=''}
-function load(input,target,key){input.onchange=()=>{const f=input.files[0];if(!f)return;const img=new Image();img.onload=()=>{const s=Math.min(1,900/img.width),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);const url=c.toDataURL('image/jpeg',.8);show(target(),url);try{localStorage.setItem(key(),url)}catch(e){}};img.src=URL.createObjectURL(f)}}
-load($('file'),()=>slide(cur),()=>'slide'+cur);
-load($('file2'),()=>$('cover'),()=>'cover');
-try{mangi.forEach((_,i)=>{const u=localStorage.getItem('slide'+i);if(u)show(slide(i),u)});const c=localStorage.getItem('cover');if(c)show($('cover'),c)}catch(e){}
-</script>
 
 <script>
-const fit=()=>$('phone').style.setProperty('--s',Math.min((innerWidth-28)/393,(innerHeight-28)/852,1));
-addEventListener('resize',fit);fit();
-let t;const toast=m=>{$('toast').textContent=m;clearTimeout(t);t=setTimeout(()=>$('toast').textContent='',1800)};
-const open=(h,m)=>{$('ph').textContent=h;$('pm').textContent=m;$('page').hidden=false};
-$('phone').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-if(b.id==='back'){$('page').hidden=true;tab(document.querySelector('nav button'))}
-else if(b.closest('nav')){tab(b);b.textContent.trim()==='Główna'?$('page').hidden=true:open(b.textContent.trim(),'Ten ekran zaprojektujemy później.')}
-else if(b.classList.contains('read'))open(b.closest('.info').querySelector('h1').textContent,'Tu otworzy się czytnik.');
-else if(b.textContent.includes('Zapis')){const on=b.textContent.includes('Zapisano');b.lastChild.textContent=on?' Zapisz':' Zapisano';toast(on?'Usunięto z zapisanych':'Zapisano (na próbę)')}
-else toast('Ten przycisk nie ma jeszcze funkcji')});
-function tab(b){document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b))}
+// Tu wpisz nazwy swoich obrazków, np. img:"baner1.jpg"
+const mangi = [
+  {tytul:"Kaoru Hana wa Rin to Saku", ocena:"9.5", zapisy:"113.7K", img:"", kolor:"#5a5266"},
+  {tytul:"Przykładowa manga 2", ocena:"9.1", zapisy:"80.2K", img:"", kolor:"#2d5a70"},
+  {tytul:"Przykładowa manga 3", ocena:"8.8", zapisy:"54.9K", img:"", kolor:"#70402d"},
+  {tytul:"Przykładowa manga 4", ocena:"8.6", zapisy:"31.4K", img:"", kolor:"#3f6442"}
+];
+const okladkaCzytania = "";
+
+const zakladka = '<svg width="11" height="14" viewBox="0 0 11 14"><path d="M1 0h9a1 1 0 011 1v13l-5.500-3.500L0 14V1a1 1 0 011-1z"/></svg>';
+const track = document.getElementById("track"), dots = document.getElementById("dots");
+track.innerHTML = mangi.map(m => `
+  <section class="slide" style="background-color:${m.kolor};${m.img ? `background-image:url('${m.img}')` : ""}">
+    <div class="info">
+      <div class="stats">
+        <svg width="14" height="14" viewBox="0 0 24 24"><path d="M12 1l3.200 7.300 7.800.7-5.900 5.200 1.800 7.800L12 17.900 5.100 22l1.800-7.800L1 9l7.800-.7z"/></svg><span>${m.ocena}</span>
+        ${zakladka}<span>${m.zapisy}</span>
+      </div>
+      <h1>${m.tytul}</h1>
+      <div class="btns">
+        <button class="btn read">Czytaj →</button>
+        <button class="btn save"><svg width="11" height="14" viewBox="0 0 11 14" style="fill:none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M1 1h9v12l-4.500-3L1 13z"/></svg>Zapisz</button>
+      </div>
+    </div>
+  </section>`).join("");
+dots.innerHTML = mangi.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("");
+track.addEventListener("scroll", () => {
+  const n = Math.round(track.scrollLeft / track.clientWidth);
+  [...dots.children].forEach((d, i) => d.classList.toggle("on", i === n));
+});
+if (okladkaCzytania) document.getElementById("cover").style.backgroundImage = `url('${okladkaCzytania}')`;
 </script>
 </body>
 </html>
