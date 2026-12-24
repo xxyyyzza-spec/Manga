@@ -33,7 +33,7 @@ h1{position:relative;top:-7px;white-space:nowrap;height:81px;margin-top:8px;disp
 .dots i.on{width:18px;background:#f22455;margin-right:3px}
 .top{position:absolute;z-index:3;top:61px;width:28px;height:28px;display:flex;align-items:center;justify-content:center}
 
-h2{position:absolute;left:20px;top:429px;font-size:16.5px;letter-spacing:.12px;line-height:22px;font-weight:700}
+h2{position:absolute;left:20px;top:429px;font-size:16.5px;letter-spacing:-.06px;line-height:22px;font-weight:700}
 .card{position:absolute;left:20px;top:469px;width:317px;height:132px;border-radius:16px;background:#1a1a1a}
 .cover{position:absolute;left:8px;top:8px;width:88px;height:116px;border-radius:10px;background:linear-gradient(160deg,#e83a6b,#8d1238) center/cover}
 
@@ -66,7 +66,7 @@ nav button.on{color:#fff}
     <svg width="24" height="20" viewBox="0 0 24 20"><circle cx="7.3" cy="10" r="1.5"/><circle cx="12" cy="10" r="1.5"/><circle cx="16.7" cy="10" r="1.5"/></svg>
   </button>
 </article>
-<div style="position:absolute;left:20px;top:612px;font-size:11px;color:#666">wersja 7</div>
+<div style="position:absolute;left:20px;top:612px;font-size:11px;color:#666">wersja 9</div>
 
 <nav>
   <button class="on" style="left:0">
@@ -98,14 +98,16 @@ const track = document.getElementById("track"), dots = document.getElementById("
 track.innerHTML = mangi.map(m => `
   <section class="slide" style="background-color:${m.kolor};${m.img ? `background-image:url('${m.img}')` : ""}">
     <div class="info">
-      <div class="stats">
-        <svg width="11" height="10.7" viewBox="97 1131 158 154"><path stroke="currentColor" stroke-width="9" stroke-linejoin="round" d="M176 1137L193 1188L249 1189L205 1222L222 1279L176 1246L130 1279L147 1222L103 1189L159 1188Z"/></svg><span>${m.ocena}</span>
-        ${zakladka}<span>${m.zapisy}</span>
-      </div>
+      <svg width="393" height="18" viewBox="0 666 1179 54" style="margin:0 auto">
+        <svg x="450" y="677" width="30" height="29" viewBox="97 1131 158 154" preserveAspectRatio="none"><path stroke="currentColor" stroke-width="9" stroke-linejoin="round" d="M176 1137L193 1188L249 1189L205 1222L222 1279L176 1246L130 1279L147 1222L103 1189L159 1188Z"/></svg>
+        <text x="492" y="706" font-size="37.5" font-weight="600" textLength="55" lengthAdjust="spacingAndGlyphs">${m.ocena}</text>
+        <svg x="583.3" y="674" width="19.4" height="32" viewBox="777 1132 101 152" preserveAspectRatio="none"><path d="M777 1153Q777 1132 798 1132H857Q878 1132 878 1153V1273Q878 1288 866 1280L832 1253Q827 1249 822 1253L789 1280Q777 1288 777 1273Z"/></svg>
+        <text x="617" y="706" font-size="37.5" font-weight="600" textLength="115" lengthAdjust="spacingAndGlyphs">${m.zapisy}</text>
+      </svg>
       <h1><span>${m.tytul}</span></h1>
       <div class="btns">
         <button class="btn read">Czytaj →</button>
-        <button class="btn save"><svg width="9" height="14" viewBox="392 318 161 252" style="fill:none" stroke="currentColor" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"><path d="M405 355Q405 330 430 330H515Q540 330 540 355V557L473 497L405 557Z"/></svg>Zapisz</button>
+        <button class="btn save"><svg width="9" height="13" preserveAspectRatio="none" viewBox="392 317 161 253" style="fill:none" stroke="currentColor" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"><path d="M405 355Q405 330 430 330H515Q540 330 540 355V557L473 497L405 557Z"/></svg>Zapisz</button>
       </div>
     </div>
   </section>`).join("");
