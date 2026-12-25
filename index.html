@@ -25,7 +25,7 @@ svg{display:block;fill:currentColor}
 .stats span:first-of-type{margin-right:8px}.stats svg:last-of-type{margin-right:1px}
 h1{position:relative;top:-7px;white-space:nowrap;height:81px;margin-top:8px;display:flex;align-items:center;justify-content:center;font-size:28.5px;letter-spacing:.92px;line-height:33px;font-weight:700}
 .btns{display:flex;justify-content:center;gap:10px;margin-top:0}
-.btn{width:112px;height:36px;border-radius:18px;font-size:14.5px;letter-spacing:.15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn{width:112px;height:36px;border-radius:18px;font-size:14.5px;letter-spacing:.2px;font-weight:540;display:flex;align-items:center;justify-content:center;gap:6px}
 .read{background:#f22455}
 .save{background:rgba(255,255,255,.18)}
 .dots{position:absolute;z-index:2;top:392px;left:162px;display:flex}
@@ -99,14 +99,14 @@ track.innerHTML = mangi.map((m, i) => `
     <div class="info">
       <svg width="393" height="18" viewBox="0 666 1179 54" style="margin:0 auto">
         <svg x="449" y="674" width="33" height="32" viewBox="95 1129 162 158" preserveAspectRatio="none"><path stroke="currentColor" stroke-width="15" stroke-linejoin="round" d="M176 1137L193 1188L249 1189L205 1222L222 1279L176 1246L130 1279L147 1222L103 1189L159 1188Z"/></svg>
-        <text x="492" y="706" font-size="37.5" font-weight="500" textLength="55" lengthAdjust="spacingAndGlyphs">${m.ocena}</text>
+        <text x="493" y="706" font-size="37.5" font-weight="500" textLength="55.5" lengthAdjust="spacingAndGlyphs">${m.ocena}</text>
         <svg x="582.5" y="675" width="20.5" height="31" viewBox="777 1132 101 152" preserveAspectRatio="none"><path d="M777 1153Q777 1132 798 1132H857Q878 1132 878 1153V1273Q878 1288 866 1280L832 1253Q827 1249 822 1253L789 1280Q777 1288 777 1273Z"/></svg>
-        <text x="617" y="706" font-size="37.5" font-weight="500" textLength="115" lengthAdjust="spacingAndGlyphs">${m.zapisy}</text>
+        <text x="618" y="706" font-size="37.5" font-weight="500" textLength="115.5" lengthAdjust="spacingAndGlyphs">${m.zapisy}</text>
       </svg>
       <h1><span>${m.tytul}</span></h1>
       <div class="btns">
         <button class="btn read">Czytaj →</button>
-        <button class="btn save"><svg width="9" height="13" preserveAspectRatio="none" viewBox="392 317 161 253" style="fill:none" stroke="currentColor" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"><path d="M405 355Q405 330 430 330H515Q540 330 540 355V557L473 497L405 557Z"/></svg>Zapisz</button>
+        <button class="btn save"><svg width="8.6" height="13.8" preserveAspectRatio="none" viewBox="392 317 161 253" style="fill:none" stroke="currentColor" stroke-width="25" stroke-linejoin="round" stroke-linecap="round"><path d="M405 355Q405 330 430 330H515Q540 330 540 355V557L473 497L405 557Z"/></svg>Zapisz</button>
       </div>
     </div>
   </section>`).join("");
