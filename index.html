@@ -28,6 +28,7 @@ h1{position:relative;top:-7px;white-space:nowrap;height:81px;margin-top:8px;disp
 .btn{width:112px;height:36px;border-radius:18px;font-size:14.5px;letter-spacing:.2px;font-weight:540;display:flex;align-items:center;justify-content:center;gap:6px}
 .read{background:#f22455}
 .save{background:rgba(255,255,255,.18)}
+.btn.save{gap:9px;padding-left:2px;letter-spacing:0}
 .dots{position:absolute;z-index:2;top:392px;left:162px;display:flex}
 .dots i{width:10px;height:3px;border-radius:2px;background:#555;margin-right:7px;transition:width .2s}
 .dots i.on{width:18px;background:#f22455;margin-right:3px}
@@ -37,8 +38,8 @@ h2{position:absolute;left:20px;top:429px;font-size:16.5px;letter-spacing:-.14px;
 .card{position:absolute;left:20px;top:469px;width:317px;height:132px;border-radius:16px;background:#1a1a1a}
 .cover{position:absolute;left:8px;top:8px;width:88px;height:116px;border-radius:10px;background:linear-gradient(160deg,#e83a6b,#8d1238) center/cover}
 
-nav{position:fixed;z-index:5;bottom:32px;left:50%;transform:translateX(-50%);width:218px;height:62px;border-radius:31px;background:#151515}
-nav button{position:absolute;top:12px;width:72px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#999;font-size:11px;font-weight:500}
+nav{position:fixed;z-index:5;bottom:32px;left:50%;margin-left:1px;transform:translateX(-50%);width:218px;height:62px;border-radius:31px;background:#151515}
+nav button{position:absolute;top:12px;width:72px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#999;font-size:10.6px;font-weight:500}
 nav button.on{color:#fff}
 </style>
 </head>
@@ -55,7 +56,7 @@ nav button.on{color:#fff}
   <div class="dots" id="dots"></div>
 </header>
 
-<h2><svg width="150" height="22" viewBox="60 1287 450 66" style="overflow:visible"><text x="61" y="1338" font-size="49.5" font-weight="600" textLength="448">Kontynuuj czytanie</text></svg></h2>
+<h2><svg width="150" height="22" viewBox="60 1287 450 66" style="overflow:visible"><text x="64" y="1338" font-size="49.5" font-weight="600" textLength="445">K<tspan dx="-2">ontynuuj czytanie</tspan></text></svg></h2>
 <article class="card">
   <div class="cover" id="cover"></div>
   <div class="a" style="left:106px;top:32px;font-size:15.1px;letter-spacing:.22px;line-height:20px;font-weight:600">Bad Thinking Diary</div>
@@ -85,7 +86,7 @@ nav button.on{color:#fff}
 <script>
 // Tu wpisz nazwy swoich obrazków, np. img:"baner1.jpg"
 const mangi = [
-  {tytul:"Kaoru Hana wa Rin<br>to Saku", ocena:"9.5", zapisy:"113.7K", img:"", kolor:"#5a5266"},
+  {tytul:"<i style='font-style:normal;position:relative;left:1.4px'>K</i>aoru Hana wa Rin<br><i style='font-style:normal;position:relative;left:1.2px'>to </i><i style='font-style:normal;position:relative;left:.8px'>S</i>aku", ocena:"9.5", zapisy:"113.7K", img:"", kolor:"#5a5266"},
   {tytul:"Przykładowa manga 2", ocena:"9.1", zapisy:"80.2K", img:"", kolor:"#2d5a70"},
   {tytul:"Przykładowa manga 3", ocena:"8.8", zapisy:"54.9K", img:"", kolor:"#70402d"},
   {tytul:"Przykładowa manga 4", ocena:"8.6", zapisy:"31.4K", img:"", kolor:"#3f6442"}
@@ -99,9 +100,9 @@ track.innerHTML = mangi.map((m, i) => `
     <div class="info">
       <svg width="393" height="18" viewBox="0 666 1179 54" style="margin:0 auto">
         <svg x="449" y="674" width="33" height="32" viewBox="95 1129 162 158" preserveAspectRatio="none"><path stroke="currentColor" stroke-width="15" stroke-linejoin="round" d="M176 1137L193 1188L249 1189L205 1222L222 1279L176 1246L130 1279L147 1222L103 1189L159 1188Z"/></svg>
-        <text x="493" y="706" font-size="37.5" font-weight="500" textLength="55.5" lengthAdjust="spacingAndGlyphs">${m.ocena}</text>
+        <text x="492.7" y="706" font-size="37.5" font-weight="500" textLength="56.5" lengthAdjust="spacingAndGlyphs">${m.ocena}</text>
         <svg x="582.5" y="675" width="20.5" height="31" viewBox="777 1132 101 152" preserveAspectRatio="none"><path d="M777 1153Q777 1132 798 1132H857Q878 1132 878 1153V1273Q878 1288 866 1280L832 1253Q827 1249 822 1253L789 1280Q777 1288 777 1273Z"/></svg>
-        <text x="618" y="706" font-size="37.5" font-weight="500" textLength="115.5" lengthAdjust="spacingAndGlyphs">${m.zapisy}</text>
+        <text x="617.7" y="706" font-size="37.5" font-weight="500" textLength="116.5" lengthAdjust="spacingAndGlyphs">${m.zapisy}</text>
       </svg>
       <h1><span>${m.tytul}</span></h1>
       <div class="btns">
