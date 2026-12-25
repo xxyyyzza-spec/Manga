@@ -41,6 +41,10 @@ h2{position:absolute;left:20px;top:429px;font-size:16.5px;letter-spacing:-.14px;
 nav{position:fixed;z-index:5;bottom:32px;left:50%;margin-left:1px;transform:translateX(-50%);width:218px;height:62px;border-radius:31px;background:#151515}
 nav button{position:absolute;top:12px;width:72px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;color:#999;font-size:10.6px;font-weight:500}
 nav button.on{color:#fff}
+#lib{display:none;position:fixed;z-index:4;inset:0;background:#000}
+#lib svg{width:393px;height:852px;fill:#fff}
+#lib .tab{font-size:39px;font-weight:600;fill:#999;cursor:pointer}
+#lib .tab.on{fill:#fff}
 </style>
 </head>
 <body>
@@ -67,6 +71,30 @@ nav button.on{color:#fff}
     <svg width="24" height="20" viewBox="0 0 24 20"><circle cx="7.3" cy="10" r="1.5"/><circle cx="12" cy="10" r="1.5"/><circle cx="16.7" cy="10" r="1.5"/></svg>
   </button>
 </article>
+
+<section id="lib">
+<svg viewBox="0 0 1179 2556">
+  <rect width="1179" height="309" fill="#131313"/>
+  <path d="M71 254V210M58 224L71 209L85 224M102 208V252M88 238L102 254L116 238" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="463" y="245" font-size="51" font-weight="700" textLength="253">Biblioteka</text>
+  <path d="M1086 251a21 21 0 01-2-42 27 27 0 0151-3 23 23 0 01-7 45z"/>
+  <rect x="48" y="317" width="1083" height="108" rx="54" fill="#1c1c1e"/>
+  <g fill="none" stroke="#a0a0a0" stroke-width="5.5" stroke-linecap="round"><circle cx="102" cy="368" r="17"/><path d="M115 381l12 12"/></g>
+  <text x="150" y="388" font-size="47" fill="#a0a0a0" textLength="583">Szukaj mangi w bibliotece</text>
+  <text class="tab" x="116" y="530" textLength="160">Ostatnie</text>
+  <text class="tab" x="454" y="530" textLength="270">Obserwowane</text>
+  <text class="tab" x="982" y="530" text-anchor="middle">Fanfiki</text>
+  <rect id="linia" x="75" y="577" width="243" height="7" fill="#f22455"/>
+  <g>
+    <path d="M402 1270q0-10 10-8h355q10-2 10 8v230q0 14-14 12q-90-30-173-22q-83-8-174 22q-14 2-14-12z" fill="#d93a45"/>
+    <path d="M411 1245q90-24 178-5q90-19 179-1v232q-90-18-179 4q-88-22-178-2z" fill="#ececee"/>
+    <g fill="#b9b3b7"><path d="M426 1256q75-12 149 0v45q-80 3-149 28zM426 1348l63-19v48l-63 6zM426 1398l63-6v52l-63 6zM502 1320l73-6v136l-73-6zM604 1252l75-2-31 197-44 4zM692 1250l61 7v34l-65-5zM684 1298l69 6v85l-82-10zM669 1397l84 9v45l-91-9z"/></g>
+    <g fill="#fff"><ellipse cx="461" cy="1281" rx="31" ry="25"/><path d="M478 1298l16 2-7-17z"/><ellipse cx="633" cy="1292" rx="26" ry="35"/><path d="M638 1322l10 11v-20zM700 1302l53 4v68l-12 8-8-18-30-2 6-24-18-14z"/></g>
+    <path d="M589 1240v236" stroke="#aaa5a9" stroke-width="3"/>
+  </g>
+  <g id="opis" font-size="39" fill="#e4e4e4" text-anchor="middle"></g>
+</svg>
+</section>
 
 <nav>
   <button class="on" style="left:0">
@@ -117,6 +145,27 @@ track.addEventListener("scroll", () => {
   [...dots.children].forEach((d, i) => d.classList.toggle("on", i === n));
 });
 if (okladkaCzytania) document.getElementById("cover").style.backgroundImage = `url('${okladkaCzytania}')`;
+
+const opisy = [
+  [["Nie czytałeś ostatnio żadnych historii,",696],["zacznij czytać już teraz.",438]],
+  [["Nie obserwujesz jeszcze żadnych historii.",759],["Zacznij odkrywać i obserwuj ulubione.",696]],
+  [["Nie masz tu jeszcze żadnych fanfików."],["Wkrótce pojawią się tu historie."]]
+];
+const zakladki = [...document.querySelectorAll("#lib .tab")];
+function pokazZakladke(n) {
+  zakladki.forEach((t, i) => t.classList.toggle("on", i === n));
+  document.getElementById("linia").setAttribute("x", [75, 468, 861][n]);
+  document.getElementById("opis").innerHTML = opisy[n].map(([t, w], i) =>
+    `<text x="589" y="${1668 + i * 46}"${w ? ` textLength="${w}"` : ""}>${t}</text>`).join("");
+}
+zakladki.forEach((t, i) => t.addEventListener("click", () => pokazZakladke(i)));
+pokazZakladke(0);
+const menu = [...document.querySelectorAll("nav button")];
+menu.slice(0, 2).forEach((b, n) => b.addEventListener("click", () => {
+  document.getElementById("lib").style.display = n ? "block" : "none";
+  document.body.style.overflow = n ? "hidden" : "";
+  menu.forEach((m, i) => m.classList.toggle("on", i === n));
+}));
 </script>
 </body>
 </html>
