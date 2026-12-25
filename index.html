@@ -56,7 +56,7 @@ nav button.on{color:#fff}
   <div class="dots" id="dots"></div>
 </header>
 
-<h2><svg width="150" height="22" viewBox="60 1287 450 66" style="overflow:visible"><text x="64" y="1338" font-size="49.5" font-weight="600" textLength="445">K<tspan dx="-2">ontynuuj czytanie</tspan></text></svg></h2>
+<h2><svg width="150" height="22" viewBox="60 1287 450 66" style="overflow:visible"><text x="63" y="1338" font-size="49.5" font-weight="600">K</text><text x="94" y="1338" font-size="49.5" font-weight="600" textLength="415">ontynuuj czytanie</text></svg></h2>
 <article class="card">
   <div class="cover" id="cover"></div>
   <div class="a" style="left:106px;top:32px;font-size:15.1px;letter-spacing:.22px;line-height:20px;font-weight:600">Bad Thinking Diary</div>
@@ -102,7 +102,7 @@ track.innerHTML = mangi.map((m, i) => `
         <svg x="449" y="674" width="33" height="32" viewBox="95 1129 162 158" preserveAspectRatio="none"><path stroke="currentColor" stroke-width="15" stroke-linejoin="round" d="M176 1137L193 1188L249 1189L205 1222L222 1279L176 1246L130 1279L147 1222L103 1189L159 1188Z"/></svg>
         <text x="492.7" y="706" font-size="37.5" font-weight="500" textLength="56.5" lengthAdjust="spacingAndGlyphs">${m.ocena}</text>
         <svg x="582.5" y="675" width="20.5" height="31" viewBox="777 1132 101 152" preserveAspectRatio="none"><path d="M777 1153Q777 1132 798 1132H857Q878 1132 878 1153V1273Q878 1288 866 1280L832 1253Q827 1249 822 1253L789 1280Q777 1288 777 1273Z"/></svg>
-        <text x="617.7" y="706" font-size="37.5" font-weight="500" textLength="116.5" lengthAdjust="spacingAndGlyphs">${m.zapisy}</text>
+        ${m.zapisy==="113.7K"?`<text x="617.7" y="706" font-size="37.5" font-weight="500" textLength="57.3" lengthAdjust="spacingAndGlyphs">113</text><text x="676.5" y="706" font-size="37.5" font-weight="500" textLength="56" lengthAdjust="spacingAndGlyphs">.7K</text>`:`<text x="617.7" y="706" font-size="37.5" font-weight="500" textLength="116.5" lengthAdjust="spacingAndGlyphs">${m.zapisy}</text>`}
       </svg>
       <h1><span>${m.tytul}</span></h1>
       <div class="btns">
